@@ -1,5 +1,12 @@
 #!/bin/bash
 
+# FastComments openapi-generator build. Downloaded on demand.
+JAR_BUILD="fastcomments-build-20261203"
+JAR_URL="https://github.com/winrid/openapi-generator/releases/download/$JAR_BUILD/openapi-generator-cli.jar"
+JAR_FILE="./openapi-generator-cli-$JAR_BUILD.jar"
+
+[ -f "$JAR_FILE" ] || wget -q "$JAR_URL" -O "$JAR_FILE"
+
 # Remove previously generated code
 rm -rf ./client
 
@@ -13,7 +20,7 @@ else
 fi
 
 # Generate the Ruby client using openapi-generator
-java -jar ../openapi-generator/modules/openapi-generator-cli/target/openapi-generator-cli.jar generate \
+java -jar "$JAR_FILE" generate \
     -i "$SPEC_FILE" \
     -g ruby \
     -o ./client \

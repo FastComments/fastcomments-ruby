@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **feed_posts** | [**Array&lt;FeedPost&gt;**](FeedPost.md) |  |  |
+| **feed_posts** | [**Array&lt;APIFeedPost&gt;**](APIFeedPost.md) |  |  |
 
 ## Example
 

@@ -30,6 +30,7 @@
 | **is_spam** | **Boolean** |  | [optional] |
 | **anon_user_id** | **String** |  | [optional] |
 | **feedback_ids** | **Array&lt;String&gt;** |  | [optional] |
+| **poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] |
 | **requires_verification** | **Boolean** |  | [optional] |
 | **edit_key** | **String** |  | [optional] |
 | **approved** | **Boolean** |  | [optional] |
@@ -66,6 +67,7 @@ instance = FastCommentsClient::PublicCommentBase.new(
   is_spam: null,
   anon_user_id: null,
   feedback_ids: null,
+  poll: null,
   requires_verification: null,
   edit_key: null,
   approved: null

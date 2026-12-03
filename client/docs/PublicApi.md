@@ -30,6 +30,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**get_offline_users**](PublicApi.md#get_offline_users) | **GET** /pages/{tenantId}/users/offline |  |
 | [**get_online_users**](PublicApi.md#get_online_users) | **GET** /pages/{tenantId}/users/online |  |
 | [**get_pages_public**](PublicApi.md#get_pages_public) | **GET** /pages/{tenantId} |  |
+| [**get_poll_voters**](PublicApi.md#get_poll_voters) | **GET** /polls/{tenantId}/{commentId}/voters |  |
 | [**get_translations**](PublicApi.md#get_translations) | **GET** /translations/{namespace}/{component} |  |
 | [**get_user_notification_count**](PublicApi.md#get_user_notification_count) | **GET** /user-notifications/get-count |  |
 | [**get_user_notifications**](PublicApi.md#get_user_notifications) | **GET** /user-notifications |  |
@@ -47,6 +48,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**reset_user_notifications**](PublicApi.md#reset_user_notifications) | **POST** /user-notifications/reset |  |
 | [**search_users**](PublicApi.md#search_users) | **GET** /user-search/{tenantId} |  |
 | [**set_comment_text**](PublicApi.md#set_comment_text) | **POST** /comments/{tenantId}/{commentId}/update-text |  |
+| [**translate_comments**](PublicApi.md#translate_comments) | **POST** /comments/{tenantId}/translations |  |
 | [**un_block_comment_public**](PublicApi.md#un_block_comment_public) | **DELETE** /block-from-comment/{commentId} |  |
 | [**un_lock_comment**](PublicApi.md#un_lock_comment) | **POST** /comments/{tenantId}/{commentId}/unlock |  |
 | [**un_pin_comment**](PublicApi.md#un_pin_comment) | **POST** /comments/{tenantId}/{commentId}/unpin |  |
@@ -56,6 +58,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**update_user_notification_status**](PublicApi.md#update_user_notification_status) | **POST** /user-notifications/{notificationId}/mark/{newStatus} |  |
 | [**upload_image**](PublicApi.md#upload_image) | **POST** /upload-image/{tenantId} |  |
 | [**vote_comment**](PublicApi.md#vote_comment) | **POST** /comments/{tenantId}/{commentId}/vote |  |
+| [**vote_poll**](PublicApi.md#vote_poll) | **PUT** /polls/{tenantId}/{commentId}/vote |  |
 
 
 ## block_from_comment_public
@@ -215,7 +218,8 @@ broadcast_id = 'broadcast_id_example' # String |
 comment_data = FastCommentsClient::CommentData.new({commenter_name: 'commenter_name_example', comment: 'comment_example', url: 'url_example', url_id: 'url_id_example'}) # CommentData | 
 opts = {
   session_id: 'session_id_example', # String | 
-  sso: 'sso_example' # String | 
+  sso: 'sso_example', # String | 
+  locale: 'locale_example' # String | 
 }
 
 begin
@@ -255,6 +259,7 @@ end
 | **comment_data** | [**CommentData**](CommentData.md) |  |  |
 | **session_id** | **String** |  | [optional] |
 | **sso** | **String** |  | [optional] |
+| **locale** | **String** |  | [optional] |
 
 ### Return type
 
@@ -356,7 +361,8 @@ api_instance = FastCommentsClient::PublicApi.new
 tenant_id = 'tenant_id_example' # String | 
 url_id = 'url_id_example' # String | 
 opts = {
-  title: 'title_example' # String | 
+  title: 'title_example', # String | 
+  sso: 'sso_example' # String | 
 }
 
 begin
@@ -393,6 +399,7 @@ end
 | **tenant_id** | **String** |  |  |
 | **url_id** | **String** |  |  |
 | **title** | **String** |  | [optional] |
+| **sso** | **String** |  | [optional] |
 
 ### Return type
 
@@ -425,7 +432,8 @@ tenant_id = 'tenant_id_example' # String |
 url_id = 'url_id_example' # String | 
 id = 'id_example' # String | 
 opts = {
-  title: 'title_example' # String | 
+  title: 'title_example', # String | 
+  sso: 'sso_example' # String | 
 }
 
 begin
@@ -463,6 +471,7 @@ end
 | **url_id** | **String** |  |  |
 | **id** | **String** |  |  |
 | **title** | **String** |  | [optional] |
+| **sso** | **String** |  | [optional] |
 
 ### Return type
 
@@ -698,7 +707,7 @@ No authorization required
 
 ## delete_v1_page_react
 
-> <CreateV1PageReact> delete_v1_page_react(tenant_id, url_id)
+> <CreateV1PageReact> delete_v1_page_react(tenant_id, url_id, opts)
 
 
 
@@ -711,10 +720,13 @@ require 'fastcomments-client'
 api_instance = FastCommentsClient::PublicApi.new
 tenant_id = 'tenant_id_example' # String | 
 url_id = 'url_id_example' # String | 
+opts = {
+  sso: 'sso_example' # String | 
+}
 
 begin
   
-  result = api_instance.delete_v1_page_react(tenant_id, url_id)
+  result = api_instance.delete_v1_page_react(tenant_id, url_id, opts)
   p result
 rescue FastCommentsClient::ApiError => e
   puts "Error when calling PublicApi->delete_v1_page_react: #{e}"
@@ -725,12 +737,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateV1PageReact>, Integer, Hash)> delete_v1_page_react_with_http_info(tenant_id, url_id)
+> <Array(<CreateV1PageReact>, Integer, Hash)> delete_v1_page_react_with_http_info(tenant_id, url_id, opts)
 
 ```ruby
 begin
   
-  data, status_code, headers = api_instance.delete_v1_page_react_with_http_info(tenant_id, url_id)
+  data, status_code, headers = api_instance.delete_v1_page_react_with_http_info(tenant_id, url_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateV1PageReact>
@@ -745,6 +757,7 @@ end
 | ---- | ---- | ----------- | ----- |
 | **tenant_id** | **String** |  |  |
 | **url_id** | **String** |  |  |
+| **sso** | **String** |  | [optional] |
 
 ### Return type
 
@@ -762,7 +775,7 @@ No authorization required
 
 ## delete_v2_page_react
 
-> <CreateV1PageReact> delete_v2_page_react(tenant_id, url_id, id)
+> <CreateV1PageReact> delete_v2_page_react(tenant_id, url_id, id, opts)
 
 
 
@@ -776,10 +789,13 @@ api_instance = FastCommentsClient::PublicApi.new
 tenant_id = 'tenant_id_example' # String | 
 url_id = 'url_id_example' # String | 
 id = 'id_example' # String | 
+opts = {
+  sso: 'sso_example' # String | 
+}
 
 begin
   
-  result = api_instance.delete_v2_page_react(tenant_id, url_id, id)
+  result = api_instance.delete_v2_page_react(tenant_id, url_id, id, opts)
   p result
 rescue FastCommentsClient::ApiError => e
   puts "Error when calling PublicApi->delete_v2_page_react: #{e}"
@@ -790,12 +806,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<CreateV1PageReact>, Integer, Hash)> delete_v2_page_react_with_http_info(tenant_id, url_id, id)
+> <Array(<CreateV1PageReact>, Integer, Hash)> delete_v2_page_react_with_http_info(tenant_id, url_id, id, opts)
 
 ```ruby
 begin
   
-  data, status_code, headers = api_instance.delete_v2_page_react_with_http_info(tenant_id, url_id, id)
+  data, status_code, headers = api_instance.delete_v2_page_react_with_http_info(tenant_id, url_id, id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <CreateV1PageReact>
@@ -811,6 +827,7 @@ end
 | **tenant_id** | **String** |  |  |
 | **url_id** | **String** |  |  |
 | **id** | **String** |  |  |
+| **sso** | **String** |  | [optional] |
 
 ### Return type
 
@@ -1155,7 +1172,9 @@ opts = {
   user_id: 'user_id_example', # String | 
   custom_config_str: 'custom_config_str_example', # String | 
   after_comment_id: 'after_comment_id_example', # String | 
-  before_comment_id: 'before_comment_id_example' # String | 
+  before_comment_id: 'before_comment_id_example', # String | 
+  question_id: 'question_id_example', # String | 
+  question_value: 56 # Integer | 
 }
 
 begin
@@ -1217,6 +1236,8 @@ end
 | **custom_config_str** | **String** |  | [optional] |
 | **after_comment_id** | **String** |  | [optional] |
 | **before_comment_id** | **String** |  | [optional] |
+| **question_id** | **String** |  | [optional] |
+| **question_value** | **Integer** |  | [optional] |
 
 ### Return type
 
@@ -1952,6 +1973,82 @@ No authorization required
 - **Accept**: application/json
 
 
+## get_poll_voters
+
+> <GetPollVoterNamesSuccessResponse> get_poll_voters(tenant_id, comment_id, opts)
+
+
+
+Who voted for which option. Anonymous polls never answer, admins-only polls answer only for an admin or moderator.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+
+api_instance = FastCommentsClient::PublicApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+opts = {
+  url_id: 'url_id_example', # String | 
+  page: 56, # Integer | 
+  search: 'search_example', # String | 
+  sso: 'sso_example' # String | 
+}
+
+begin
+  
+  result = api_instance.get_poll_voters(tenant_id, comment_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling PublicApi->get_poll_voters: #{e}"
+end
+```
+
+#### Using the get_poll_voters_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPollVoterNamesSuccessResponse>, Integer, Hash)> get_poll_voters_with_http_info(tenant_id, comment_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_poll_voters_with_http_info(tenant_id, comment_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPollVoterNamesSuccessResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling PublicApi->get_poll_voters_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+| **url_id** | **String** |  | [optional] |
+| **page** | **Integer** |  | [optional] |
+| **search** | **String** |  | [optional] |
+| **sso** | **String** |  | [optional] |
+
+### Return type
+
+[**GetPollVoterNamesSuccessResponse**](GetPollVoterNamesSuccessResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_translations
 
 > <GetTranslationsResponse> get_translations(namespace, component, opts)
@@ -2376,7 +2473,7 @@ No authorization required
 
 ## get_v1_page_likes
 
-> <GetV1PageLikes> get_v1_page_likes(tenant_id, url_id)
+> <GetV1PageLikes> get_v1_page_likes(tenant_id, url_id, opts)
 
 
 
@@ -2389,10 +2486,14 @@ require 'fastcomments-client'
 api_instance = FastCommentsClient::PublicApi.new
 tenant_id = 'tenant_id_example' # String | 
 url_id = 'url_id_example' # String | 
+opts = {
+  sso: 'sso_example', # String | 
+  include_user_info: FastCommentsClient::PageReactIncludeUserInfo::PUBLIC # PageReactIncludeUserInfo | When set, returns the users who liked the page (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+}
 
 begin
   
-  result = api_instance.get_v1_page_likes(tenant_id, url_id)
+  result = api_instance.get_v1_page_likes(tenant_id, url_id, opts)
   p result
 rescue FastCommentsClient::ApiError => e
   puts "Error when calling PublicApi->get_v1_page_likes: #{e}"
@@ -2403,12 +2504,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetV1PageLikes>, Integer, Hash)> get_v1_page_likes_with_http_info(tenant_id, url_id)
+> <Array(<GetV1PageLikes>, Integer, Hash)> get_v1_page_likes_with_http_info(tenant_id, url_id, opts)
 
 ```ruby
 begin
   
-  data, status_code, headers = api_instance.get_v1_page_likes_with_http_info(tenant_id, url_id)
+  data, status_code, headers = api_instance.get_v1_page_likes_with_http_info(tenant_id, url_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetV1PageLikes>
@@ -2423,6 +2524,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **tenant_id** | **String** |  |  |
 | **url_id** | **String** |  |  |
+| **sso** | **String** |  | [optional] |
+| **include_user_info** | [**PageReactIncludeUserInfo**](.md) | When set, returns the users who liked the page (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | [optional] |
 
 ### Return type
 
@@ -2440,7 +2543,7 @@ No authorization required
 
 ## get_v2_page_react_users
 
-> <GetV2PageReactUsersResponse> get_v2_page_react_users(tenant_id, url_id, id)
+> <GetV2PageReactUsersResponse> get_v2_page_react_users(tenant_id, url_id, id, opts)
 
 
 
@@ -2454,10 +2557,13 @@ api_instance = FastCommentsClient::PublicApi.new
 tenant_id = 'tenant_id_example' # String | 
 url_id = 'url_id_example' # String | 
 id = 'id_example' # String | 
+opts = {
+  sso: 'sso_example' # String | 
+}
 
 begin
   
-  result = api_instance.get_v2_page_react_users(tenant_id, url_id, id)
+  result = api_instance.get_v2_page_react_users(tenant_id, url_id, id, opts)
   p result
 rescue FastCommentsClient::ApiError => e
   puts "Error when calling PublicApi->get_v2_page_react_users: #{e}"
@@ -2468,12 +2574,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetV2PageReactUsersResponse>, Integer, Hash)> get_v2_page_react_users_with_http_info(tenant_id, url_id, id)
+> <Array(<GetV2PageReactUsersResponse>, Integer, Hash)> get_v2_page_react_users_with_http_info(tenant_id, url_id, id, opts)
 
 ```ruby
 begin
   
-  data, status_code, headers = api_instance.get_v2_page_react_users_with_http_info(tenant_id, url_id, id)
+  data, status_code, headers = api_instance.get_v2_page_react_users_with_http_info(tenant_id, url_id, id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetV2PageReactUsersResponse>
@@ -2489,6 +2595,7 @@ end
 | **tenant_id** | **String** |  |  |
 | **url_id** | **String** |  |  |
 | **id** | **String** |  |  |
+| **sso** | **String** |  | [optional] |
 
 ### Return type
 
@@ -2506,7 +2613,7 @@ No authorization required
 
 ## get_v2_page_reacts
 
-> <GetV2PageReacts> get_v2_page_reacts(tenant_id, url_id)
+> <GetV2PageReacts> get_v2_page_reacts(tenant_id, url_id, opts)
 
 
 
@@ -2519,10 +2626,14 @@ require 'fastcomments-client'
 api_instance = FastCommentsClient::PublicApi.new
 tenant_id = 'tenant_id_example' # String | 
 url_id = 'url_id_example' # String | 
+opts = {
+  sso: 'sso_example', # String | 
+  include_user_info: FastCommentsClient::PageReactIncludeUserInfo::PUBLIC # PageReactIncludeUserInfo | When set, returns the users for each react id (avatars and usernames). Only \"public\" is accepted, which omits private profiles.
+}
 
 begin
   
-  result = api_instance.get_v2_page_reacts(tenant_id, url_id)
+  result = api_instance.get_v2_page_reacts(tenant_id, url_id, opts)
   p result
 rescue FastCommentsClient::ApiError => e
   puts "Error when calling PublicApi->get_v2_page_reacts: #{e}"
@@ -2533,12 +2644,12 @@ end
 
 This returns an Array which contains the response data, status code and headers.
 
-> <Array(<GetV2PageReacts>, Integer, Hash)> get_v2_page_reacts_with_http_info(tenant_id, url_id)
+> <Array(<GetV2PageReacts>, Integer, Hash)> get_v2_page_reacts_with_http_info(tenant_id, url_id, opts)
 
 ```ruby
 begin
   
-  data, status_code, headers = api_instance.get_v2_page_reacts_with_http_info(tenant_id, url_id)
+  data, status_code, headers = api_instance.get_v2_page_reacts_with_http_info(tenant_id, url_id, opts)
   p status_code # => 2xx
   p headers # => { ... }
   p data # => <GetV2PageReacts>
@@ -2553,6 +2664,8 @@ end
 | ---- | ---- | ----------- | ----- |
 | **tenant_id** | **String** |  |  |
 | **url_id** | **String** |  |  |
+| **sso** | **String** |  | [optional] |
+| **include_user_info** | [**PageReactIncludeUserInfo**](.md) | When set, returns the users for each react id (avatars and usernames). Only \&quot;public\&quot; is accepted, which omits private profiles. | [optional] |
 
 ### Return type
 
@@ -3120,6 +3233,80 @@ end
 ### Return type
 
 [**PublicAPISetCommentTextResponse**](PublicAPISetCommentTextResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## translate_comments
+
+> <CommentTranslationsResponse> translate_comments(tenant_id, url_id, comment_translations_request, opts)
+
+
+
+Translates the given comments into the widget locale. Only available when the matching widget customization rule has Comment Translation set to Automatic or Manual.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+
+api_instance = FastCommentsClient::PublicApi.new
+tenant_id = 'tenant_id_example' # String | 
+url_id = 'url_id_example' # String | 
+comment_translations_request = FastCommentsClient::CommentTranslationsRequest.new({comment_ids: ['comment_ids_example']}) # CommentTranslationsRequest | 
+opts = {
+  sso: 'sso_example', # String | 
+  locale: 'locale_example' # String | 
+}
+
+begin
+  
+  result = api_instance.translate_comments(tenant_id, url_id, comment_translations_request, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling PublicApi->translate_comments: #{e}"
+end
+```
+
+#### Using the translate_comments_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CommentTranslationsResponse>, Integer, Hash)> translate_comments_with_http_info(tenant_id, url_id, comment_translations_request, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.translate_comments_with_http_info(tenant_id, url_id, comment_translations_request, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CommentTranslationsResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling PublicApi->translate_comments_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **url_id** | **String** |  |  |
+| **comment_translations_request** | [**CommentTranslationsRequest**](CommentTranslationsRequest.md) |  |  |
+| **sso** | **String** |  | [optional] |
+| **locale** | **String** |  | [optional] |
+
+### Return type
+
+[**CommentTranslationsResponse**](CommentTranslationsResponse.md)
 
 ### Authorization
 
@@ -3770,6 +3957,80 @@ end
 ### Return type
 
 [**VoteResponse**](VoteResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## vote_poll
+
+> <VotePollResponse> vote_poll(tenant_id, comment_id, vote_poll_body, opts)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+
+api_instance = FastCommentsClient::PublicApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+vote_poll_body = FastCommentsClient::VotePollBody.new({option_id: 'option_id_example'}) # VotePollBody | 
+opts = {
+  url_id: 'url_id_example', # String | 
+  broadcast_id: 'broadcast_id_example', # String | 
+  sso: 'sso_example' # String | 
+}
+
+begin
+  
+  result = api_instance.vote_poll(tenant_id, comment_id, vote_poll_body, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling PublicApi->vote_poll: #{e}"
+end
+```
+
+#### Using the vote_poll_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<VotePollResponse>, Integer, Hash)> vote_poll_with_http_info(tenant_id, comment_id, vote_poll_body, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.vote_poll_with_http_info(tenant_id, comment_id, vote_poll_body, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <VotePollResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling PublicApi->vote_poll_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+| **vote_poll_body** | [**VotePollBody**](VotePollBody.md) |  |  |
+| **url_id** | **String** |  | [optional] |
+| **broadcast_id** | **String** |  | [optional] |
+| **sso** | **String** |  | [optional] |
+
+### Return type
+
+[**VotePollResponse**](VotePollResponse.md)
 
 ### Authorization
 

@@ -5,24 +5,24 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
-| **tenant_id** | **String** |  |  |
+| **tenant_id** | **String** |  | [optional] |
 | **year_number** | **Float** |  |  |
 | **month_number** | **Float** |  |  |
 | **day_number** | **Float** |  |  |
-| **comment_fetch_count** | **Float** |  |  |
-| **comment_create_count** | **Float** |  |  |
-| **conversation_create_count** | **Float** |  |  |
-| **vote_count** | **Float** |  |  |
-| **account_created_count** | **Float** |  |  |
-| **user_mention_search** | **Float** |  |  |
-| **hash_tag_search** | **Float** |  |  |
-| **gif_search_trending** | **Float** |  |  |
-| **gif_search** | **Float** |  |  |
-| **api_credits_used** | **Float** |  |  |
+| **comment_fetch_count** | **Float** |  | [optional] |
+| **comment_create_count** | **Float** |  | [optional] |
+| **conversation_create_count** | **Float** |  | [optional] |
+| **vote_count** | **Float** |  | [optional] |
+| **account_created_count** | **Float** |  | [optional] |
+| **user_mention_search** | **Float** |  | [optional] |
+| **hash_tag_search** | **Float** |  | [optional] |
+| **gif_search_trending** | **Float** |  | [optional] |
+| **gif_search** | **Float** |  | [optional] |
+| **api_credits_used** | **Float** |  | [optional] |
 | **created_at** | **Time** |  |  |
-| **billed** | **Boolean** |  |  |
-| **ignored** | **Boolean** |  |  |
-| **api_error_count** | **Float** |  |  |
+| **billed** | **Boolean** |  | [optional] |
+| **ignored** | **Boolean** |  | [optional] |
+| **api_error_count** | **Float** |  | [optional] |
 
 ## Example
 

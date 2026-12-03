@@ -10,10 +10,16 @@
 | **allow_anon_flag** | **Boolean** |  | [optional] |
 | **allow_anon_votes** | **Boolean** |  | [optional] |
 | **allowed_languages** | **Array&lt;String&gt;** |  | [optional] |
+| **allow_simple_sso_admins** | **Boolean** | Simple SSO users on this page or domain can be admins and moderators: they keep those flags and pick them up from a matching email. | [optional] |
+| **auto_generate_username** | **Boolean** | Serve each new visitor a unique generated username as the prefilled defaultUsername. | [optional] |
+| **auto_verify_simple_sso_comments** | **Boolean** | Comments from Simple SSO users on this page or domain are verified right away, instead of through an emailed link. | [optional] |
 | **collapse_replies** | **Boolean** |  | [optional] |
 | **comment_count_format** | **String** |  | [optional] |
 | **comment_html_rendering_mode** | [**CommentHTMLRenderingMode**](CommentHTMLRenderingMode.md) |  | [optional] |
+| **comments_require_approval** | **Boolean** | Hold every new or edited comment on this page or domain for moderation, like the tenant-wide setting but scoped. | [optional] |
 | **comment_thread_delete_mode** | [**CommentThreadDeletionMode**](CommentThreadDeletionMode.md) |  | [optional] |
+| **poll_creation** | [**PollCreationMode**](PollCreationMode.md) |  | [optional] |
+| **poll_voting** | [**PollVotingMode**](PollVotingMode.md) |  | [optional] |
 | **commenter_name_format** | [**CommenterNameFormats**](CommenterNameFormats.md) |  | [optional] |
 | **count_above_toggle** | **Integer** |  | [optional] |
 | **custom_css** | **String** |  | [optional] |
@@ -92,6 +98,7 @@
 | **ticket_max_file_size** | **Integer** |  | [optional] |
 | **ticket_auto_assign_user_ids** | **Array&lt;String&gt;** |  | [optional] |
 | **tos** | [**TOSConfig**](TOSConfig.md) |  | [optional] |
+| **comment_translation** | [**CommentTranslationMode**](CommentTranslationMode.md) |  | [optional] |
 
 ## Example
 
@@ -105,10 +112,16 @@ instance = FastCommentsClient::CustomConfigParameters.new(
   allow_anon_flag: null,
   allow_anon_votes: null,
   allowed_languages: null,
+  allow_simple_sso_admins: null,
+  auto_generate_username: null,
+  auto_verify_simple_sso_comments: null,
   collapse_replies: null,
   comment_count_format: null,
   comment_html_rendering_mode: null,
+  comments_require_approval: null,
   comment_thread_delete_mode: null,
+  poll_creation: null,
+  poll_voting: null,
   commenter_name_format: null,
   count_above_toggle: null,
   custom_css: null,
@@ -186,7 +199,8 @@ instance = FastCommentsClient::CustomConfigParameters.new(
   ticket_file_uploads_enabled: null,
   ticket_max_file_size: null,
   ticket_auto_assign_user_ids: null,
-  tos: null
+  tos: null,
+  comment_translation: null
 )
 ```
 

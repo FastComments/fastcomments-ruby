@@ -15,9 +15,11 @@ All URIs are relative to *https://fastcomments.com*
 | [**bulk_aggregate_question_results**](DefaultApi.md#bulk_aggregate_question_results) | **POST** /api/v1/question-results-aggregation/bulk |  |
 | [**change_ticket_state**](DefaultApi.md#change_ticket_state) | **PATCH** /api/v1/tickets/{id}/state |  |
 | [**combine_comments_with_question_results**](DefaultApi.md#combine_comments_with_question_results) | **GET** /api/v1/question-results-aggregation/combine/comments |  |
+| [**create_agent_tenant**](DefaultApi.md#create_agent_tenant) | **POST** /api/v1/agent-tenants |  |
 | [**create_email_template**](DefaultApi.md#create_email_template) | **POST** /api/v1/email-templates |  |
 | [**create_feed_post**](DefaultApi.md#create_feed_post) | **POST** /api/v1/feed-posts |  |
 | [**create_moderator**](DefaultApi.md#create_moderator) | **POST** /api/v1/moderators |  |
+| [**create_poll_vote**](DefaultApi.md#create_poll_vote) | **POST** /api/v1/poll-votes |  |
 | [**create_question_config**](DefaultApi.md#create_question_config) | **POST** /api/v1/question-configs |  |
 | [**create_question_result**](DefaultApi.md#create_question_result) | **POST** /api/v1/question-results |  |
 | [**create_subscription**](DefaultApi.md#create_subscription) | **POST** /api/v1/subscriptions |  |
@@ -27,6 +29,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**create_ticket**](DefaultApi.md#create_ticket) | **POST** /api/v1/tickets |  |
 | [**create_user_badge**](DefaultApi.md#create_user_badge) | **POST** /api/v1/user-badges |  |
 | [**create_vote**](DefaultApi.md#create_vote) | **POST** /api/v1/votes |  |
+| [**create_webhook**](DefaultApi.md#create_webhook) | **POST** /api/v1/webhooks |  |
 | [**delete_comment**](DefaultApi.md#delete_comment) | **DELETE** /api/v1/comments/{id} |  |
 | [**delete_domain_config**](DefaultApi.md#delete_domain_config) | **DELETE** /api/v1/domain-configs/{domain} |  |
 | [**delete_email_template**](DefaultApi.md#delete_email_template) | **DELETE** /api/v1/email-templates/{id} |  |
@@ -36,6 +39,8 @@ All URIs are relative to *https://fastcomments.com*
 | [**delete_notification_count**](DefaultApi.md#delete_notification_count) | **DELETE** /api/v1/notification-count/{id} |  |
 | [**delete_page**](DefaultApi.md#delete_page) | **DELETE** /api/v1/pages/{id} |  |
 | [**delete_pending_webhook_event**](DefaultApi.md#delete_pending_webhook_event) | **DELETE** /api/v1/pending-webhook-events/{id} |  |
+| [**delete_poll**](DefaultApi.md#delete_poll) | **DELETE** /api/v1/polls/{commentId} |  |
+| [**delete_poll_vote**](DefaultApi.md#delete_poll_vote) | **DELETE** /api/v1/poll-votes/{id} |  |
 | [**delete_question_config**](DefaultApi.md#delete_question_config) | **DELETE** /api/v1/question-configs/{id} |  |
 | [**delete_question_result**](DefaultApi.md#delete_question_result) | **DELETE** /api/v1/question-results/{id} |  |
 | [**delete_sso_user**](DefaultApi.md#delete_sso_user) | **DELETE** /api/v1/sso-users/{id} |  |
@@ -45,8 +50,11 @@ All URIs are relative to *https://fastcomments.com*
 | [**delete_tenant_user**](DefaultApi.md#delete_tenant_user) | **DELETE** /api/v1/tenant-users/{id} |  |
 | [**delete_user_badge**](DefaultApi.md#delete_user_badge) | **DELETE** /api/v1/user-badges/{id} |  |
 | [**delete_vote**](DefaultApi.md#delete_vote) | **DELETE** /api/v1/votes/{id} |  |
+| [**delete_webhook**](DefaultApi.md#delete_webhook) | **DELETE** /api/v1/webhooks/{id} |  |
 | [**flag_comment**](DefaultApi.md#flag_comment) | **POST** /api/v1/comments/{id}/flag |  |
 | [**get_audit_logs**](DefaultApi.md#get_audit_logs) | **GET** /api/v1/audit-logs |  |
+| [**get_batch_job**](DefaultApi.md#get_batch_job) | **GET** /api/v1/batch-jobs/{id} |  |
+| [**get_batch_jobs**](DefaultApi.md#get_batch_jobs) | **GET** /api/v1/batch-jobs |  |
 | [**get_cached_notification_count**](DefaultApi.md#get_cached_notification_count) | **GET** /api/v1/notification-count/{id} |  |
 | [**get_comment**](DefaultApi.md#get_comment) | **GET** /api/v1/comments/{id} |  |
 | [**get_comments**](DefaultApi.md#get_comments) | **GET** /api/v1/comments |  |
@@ -58,14 +66,20 @@ All URIs are relative to *https://fastcomments.com*
 | [**get_email_templates**](DefaultApi.md#get_email_templates) | **GET** /api/v1/email-templates |  |
 | [**get_feed_posts**](DefaultApi.md#get_feed_posts) | **GET** /api/v1/feed-posts |  |
 | [**get_hash_tags**](DefaultApi.md#get_hash_tags) | **GET** /api/v1/hash-tags |  |
+| [**get_me**](DefaultApi.md#get_me) | **GET** /api/v1/me |  |
 | [**get_moderator**](DefaultApi.md#get_moderator) | **GET** /api/v1/moderators/{id} |  |
 | [**get_moderators**](DefaultApi.md#get_moderators) | **GET** /api/v1/moderators |  |
 | [**get_notification_count**](DefaultApi.md#get_notification_count) | **GET** /api/v1/notifications/count |  |
 | [**get_notifications**](DefaultApi.md#get_notifications) | **GET** /api/v1/notifications |  |
 | [**get_page_by_urlid**](DefaultApi.md#get_page_by_urlid) | **GET** /api/v1/pages/by-url-id |  |
+| [**get_page_likes**](DefaultApi.md#get_page_likes) | **GET** /api/v1/pages/likes |  |
+| [**get_page_reacts**](DefaultApi.md#get_page_reacts) | **GET** /api/v1/pages/reacts |  |
 | [**get_pages**](DefaultApi.md#get_pages) | **GET** /api/v1/pages |  |
 | [**get_pending_webhook_event_count**](DefaultApi.md#get_pending_webhook_event_count) | **GET** /api/v1/pending-webhook-events/count |  |
 | [**get_pending_webhook_events**](DefaultApi.md#get_pending_webhook_events) | **GET** /api/v1/pending-webhook-events |  |
+| [**get_poll**](DefaultApi.md#get_poll) | **GET** /api/v1/polls/{commentId} |  |
+| [**get_poll_vote**](DefaultApi.md#get_poll_vote) | **GET** /api/v1/poll-votes/{id} |  |
+| [**get_poll_votes**](DefaultApi.md#get_poll_votes) | **GET** /api/v1/poll-votes |  |
 | [**get_question_config**](DefaultApi.md#get_question_config) | **GET** /api/v1/question-configs/{id} |  |
 | [**get_question_configs**](DefaultApi.md#get_question_configs) | **GET** /api/v1/question-configs |  |
 | [**get_question_result**](DefaultApi.md#get_question_result) | **GET** /api/v1/question-results/{id} |  |
@@ -91,11 +105,16 @@ All URIs are relative to *https://fastcomments.com*
 | [**get_user_badges**](DefaultApi.md#get_user_badges) | **GET** /api/v1/user-badges |  |
 | [**get_votes**](DefaultApi.md#get_votes) | **GET** /api/v1/votes |  |
 | [**get_votes_for_user**](DefaultApi.md#get_votes_for_user) | **GET** /api/v1/votes/for-user |  |
+| [**get_webhook_sample_payloads**](DefaultApi.md#get_webhook_sample_payloads) | **GET** /api/v1/webhooks/sample-payloads |  |
+| [**get_webhooks**](DefaultApi.md#get_webhooks) | **GET** /api/v1/webhooks |  |
+| [**migrate_pages**](DefaultApi.md#migrate_pages) | **POST** /api/v1/pages/migrations |  |
 | [**patch_domain_config**](DefaultApi.md#patch_domain_config) | **PATCH** /api/v1/domain-configs/{domainToUpdate} |  |
 | [**patch_hash_tag**](DefaultApi.md#patch_hash_tag) | **PATCH** /api/v1/hash-tags/{tag} |  |
 | [**patch_page**](DefaultApi.md#patch_page) | **PATCH** /api/v1/pages/{id} |  |
+| [**patch_poll**](DefaultApi.md#patch_poll) | **PATCH** /api/v1/polls/{commentId} |  |
 | [**patch_sso_user**](DefaultApi.md#patch_sso_user) | **PATCH** /api/v1/sso-users/{id} |  |
 | [**put_domain_config**](DefaultApi.md#put_domain_config) | **PUT** /api/v1/domain-configs/{domainToUpdate} |  |
+| [**put_poll**](DefaultApi.md#put_poll) | **PUT** /api/v1/polls/{commentId} |  |
 | [**put_sso_user**](DefaultApi.md#put_sso_user) | **PUT** /api/v1/sso-users/{id} |  |
 | [**render_email_template**](DefaultApi.md#render_email_template) | **POST** /api/v1/email-templates/render |  |
 | [**replace_tenant_package**](DefaultApi.md#replace_tenant_package) | **PUT** /api/v1/tenant-packages/{id} |  |
@@ -106,6 +125,7 @@ All URIs are relative to *https://fastcomments.com*
 | [**send_login_link**](DefaultApi.md#send_login_link) | **POST** /api/v1/tenant-users/{id}/send-login-link |  |
 | [**un_block_user_from_comment**](DefaultApi.md#un_block_user_from_comment) | **POST** /api/v1/comments/{id}/un-block |  |
 | [**un_flag_comment**](DefaultApi.md#un_flag_comment) | **POST** /api/v1/comments/{id}/un-flag |  |
+| [**undo_page_migrations**](DefaultApi.md#undo_page_migrations) | **POST** /api/v1/pages/migrations/{undoId}/undo |  |
 | [**update_comment**](DefaultApi.md#update_comment) | **PATCH** /api/v1/comments/{id} |  |
 | [**update_email_template**](DefaultApi.md#update_email_template) | **PATCH** /api/v1/email-templates/{id} |  |
 | [**update_feed_post**](DefaultApi.md#update_feed_post) | **PATCH** /api/v1/feed-posts/{id} |  |
@@ -953,6 +973,70 @@ end
 - **Accept**: application/json
 
 
+## create_agent_tenant
+
+> <CreateAgentTenantResponse> create_agent_tenant(create_agent_tenant_body)
+
+
+
+Creates a new trial account for an AI agent without a human signup. No API key is needed to call this.  The response contains the tenant id, an API key that works immediately against the REST API and the MCP server, and a claim URL. Give the claim URL to the human you are working for: opening it while logged in to FastComments attaches the account to them. Unclaimed accounts, and their keys, are deleted 72 hours after creation. Until claimed, the account has the standard trial limits.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+
+api_instance = FastCommentsClient::DefaultApi.new
+create_agent_tenant_body = FastCommentsClient::CreateAgentTenantBody.new # CreateAgentTenantBody | 
+
+begin
+  
+  result = api_instance.create_agent_tenant(create_agent_tenant_body)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->create_agent_tenant: #{e}"
+end
+```
+
+#### Using the create_agent_tenant_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateAgentTenantResponse>, Integer, Hash)> create_agent_tenant_with_http_info(create_agent_tenant_body)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.create_agent_tenant_with_http_info(create_agent_tenant_body)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateAgentTenantResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->create_agent_tenant_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **create_agent_tenant_body** | [**CreateAgentTenantBody**](CreateAgentTenantBody.md) |  |  |
+
+### Return type
+
+[**CreateAgentTenantResponse**](CreateAgentTenantResponse.md)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_email_template
 
 > <CreateEmailTemplateResponse> create_email_template(tenant_id, create_email_template_body)
@@ -1176,6 +1260,79 @@ end
 - **Accept**: application/json
 
 
+## create_poll_vote
+
+> <CreatePollVoteResponse> create_poll_vote(tenant_id, create_poll_vote_body)
+
+
+
+Record a vote on a poll, or move an existing one to a different option. A voter has at most one vote per poll, so calling this again for the same voter moves their vote rather than adding one.  This obeys the site's poll settings: if voting is set to logged-in users only, a vote with just an anonUserId is rejected, and anonymous votes are rate limited per IP per poll.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+create_poll_vote_body = FastCommentsClient::CreatePollVoteBody.new({comment_id: 'comment_id_example', option_id: 'option_id_example'}) # CreatePollVoteBody | 
+
+begin
+  
+  result = api_instance.create_poll_vote(tenant_id, create_poll_vote_body)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->create_poll_vote: #{e}"
+end
+```
+
+#### Using the create_poll_vote_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreatePollVoteResponse>, Integer, Hash)> create_poll_vote_with_http_info(tenant_id, create_poll_vote_body)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.create_poll_vote_with_http_info(tenant_id, create_poll_vote_body)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreatePollVoteResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->create_poll_vote_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **create_poll_vote_body** | [**CreatePollVoteBody**](CreatePollVoteBody.md) |  |  |
+
+### Return type
+
+[**CreatePollVoteResponse**](CreatePollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## create_question_config
 
 > <CreateQuestionConfigResponse> create_question_config(tenant_id, create_question_config_body)
@@ -1268,7 +1425,7 @@ end
 
 api_instance = FastCommentsClient::DefaultApi.new
 tenant_id = 'tenant_id_example' # String | 
-create_question_result_body = FastCommentsClient::CreateQuestionResultBody.new({url_id: 'url_id_example', value: 3.56, question_id: 'question_id_example'}) # CreateQuestionResultBody | 
+create_question_result_body = FastCommentsClient::CreateQuestionResultBody.new({url_id: 'url_id_example', question_id: 'question_id_example'}) # CreateQuestionResultBody | 
 
 begin
   
@@ -1822,6 +1979,79 @@ end
 ### HTTP request headers
 
 - **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## create_webhook
+
+> <CreateWebhookResponse> create_webhook(tenant_id, create_webhook_params)
+
+
+
+Subscribes a URL to a comment event (REST hook subscribe). Subscribing the same URL to the same event and domain again returns the existing subscription. Deliveries are HMAC signed, see the webhooks guide; the legacy `token` header is never sent to API subscriptions.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+create_webhook_params = FastCommentsClient::CreateWebhookParams.new({url: 'url_example', event: FastCommentsClient::WebhookEventName::COMMENT_CREATED}) # CreateWebhookParams | 
+
+begin
+  
+  result = api_instance.create_webhook(tenant_id, create_webhook_params)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->create_webhook: #{e}"
+end
+```
+
+#### Using the create_webhook_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<CreateWebhookResponse>, Integer, Hash)> create_webhook_with_http_info(tenant_id, create_webhook_params)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.create_webhook_with_http_info(tenant_id, create_webhook_params)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <CreateWebhookResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->create_webhook_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **create_webhook_params** | [**CreateWebhookParams**](CreateWebhookParams.md) |  |  |
+
+### Return type
+
+[**CreateWebhookResponse**](CreateWebhookResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
 - **Accept**: application/json
 
 
@@ -2467,6 +2697,152 @@ end
 ### Return type
 
 [**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_poll
+
+> <APIEmptyResponse> delete_poll(tenant_id, comment_id)
+
+
+
+Remove a poll from its comment, along with every vote cast on it. The comment itself is left alone.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+
+begin
+  
+  result = api_instance.delete_poll(tenant_id, comment_id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->delete_poll: #{e}"
+end
+```
+
+#### Using the delete_poll_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<APIEmptyResponse>, Integer, Hash)> delete_poll_with_http_info(tenant_id, comment_id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.delete_poll_with_http_info(tenant_id, comment_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <APIEmptyResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->delete_poll_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## delete_poll_vote
+
+> <DeletePollVoteResponse> delete_poll_vote(tenant_id, id)
+
+
+
+Retract a vote. The option it was cast on gives its tally back.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+id = 'id_example' # String | 
+
+begin
+  
+  result = api_instance.delete_poll_vote(tenant_id, id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->delete_poll_vote: #{e}"
+end
+```
+
+#### Using the delete_poll_vote_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<DeletePollVoteResponse>, Integer, Hash)> delete_poll_vote_with_http_info(tenant_id, id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.delete_poll_vote_with_http_info(tenant_id, id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <DeletePollVoteResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->delete_poll_vote_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**DeletePollVoteResponse**](DeletePollVoteResponse.md)
 
 ### Authorization
 
@@ -3141,6 +3517,79 @@ end
 - **Accept**: application/json
 
 
+## delete_webhook
+
+> <APIEmptyResponse> delete_webhook(tenant_id, id)
+
+
+
+Unsubscribes (REST hook unsubscribe). Only subscriptions created through this API can be deleted here; dashboard-managed webhooks are edited in the dashboard.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+id = 'id_example' # String | 
+
+begin
+  
+  result = api_instance.delete_webhook(tenant_id, id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->delete_webhook: #{e}"
+end
+```
+
+#### Using the delete_webhook_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<APIEmptyResponse>, Integer, Hash)> delete_webhook_with_http_info(tenant_id, id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.delete_webhook_with_http_info(tenant_id, id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <APIEmptyResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->delete_webhook_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**APIEmptyResponse**](APIEmptyResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## flag_comment
 
 > <FlagCommentResponse> flag_comment(tenant_id, id, opts)
@@ -3238,13 +3687,20 @@ FastCommentsClient.configure do |config|
 end
 
 api_instance = FastCommentsClient::DefaultApi.new
-tenant_id = 'tenant_id_example' # String | 
+tenant_id = 'tenant_id_example' # String | The tenant to read audit logs for.
 opts = {
-  limit: 1.2, # Float | 
-  skip: 1.2, # Float | 
-  order: FastCommentsClient::SORTDIR::ASC, # SORTDIR | 
-  after: 1.2, # Float | 
-  before: 1.2 # Float | 
+  limit: 56, # Integer | How many logs to return. Max 10000, defaults to 1000.
+  skip: 56, # Integer | How many logs to skip, for paging.
+  order: FastCommentsClient::SORTDIR::ASC, # SORTDIR | Sort direction on the event time. Defaults to DESC (newest first).
+  after: 789, # Integer | 
+  before: 789, # Integer | 
+  username: 'username_example', # String | Only return events performed by this username.
+  ip: 'ip_example', # String | Only return events from this IP address.
+  crud_type: 'crud_type_example', # String | Only return events of this type: c, r, u, d, or login.
+  resource_name: 'resource_name_example', # String | Only return events for this resource, e.g. User or Moderator.
+  target_id: 'target_id_example', # String | Only return events whose affected object has this id.
+  target: 'target_example', # String | Case-insensitive substring match on the affected object's label, e.g. a username or email.
+  include_managed_tenants: true # Boolean | Also return events from tenants this tenant manages.
 }
 
 begin
@@ -3278,16 +3734,175 @@ end
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **tenant_id** | **String** |  |  |
-| **limit** | **Float** |  | [optional] |
-| **skip** | **Float** |  | [optional] |
-| **order** | [**SORTDIR**](.md) |  | [optional] |
-| **after** | **Float** |  | [optional] |
-| **before** | **Float** |  | [optional] |
+| **tenant_id** | **String** | The tenant to read audit logs for. |  |
+| **limit** | **Integer** | How many logs to return. Max 10000, defaults to 1000. | [optional] |
+| **skip** | **Integer** | How many logs to skip, for paging. | [optional] |
+| **order** | [**SORTDIR**](.md) | Sort direction on the event time. Defaults to DESC (newest first). | [optional] |
+| **after** | **Integer** |  | [optional] |
+| **before** | **Integer** |  | [optional] |
+| **username** | **String** | Only return events performed by this username. | [optional] |
+| **ip** | **String** | Only return events from this IP address. | [optional] |
+| **crud_type** | **String** | Only return events of this type: c, r, u, d, or login. | [optional] |
+| **resource_name** | **String** | Only return events for this resource, e.g. User or Moderator. | [optional] |
+| **target_id** | **String** | Only return events whose affected object has this id. | [optional] |
+| **target** | **String** | Case-insensitive substring match on the affected object&#39;s label, e.g. a username or email. | [optional] |
+| **include_managed_tenants** | **Boolean** | Also return events from tenants this tenant manages. | [optional] |
 
 ### Return type
 
 [**GetAuditLogsResponse**](GetAuditLogsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_batch_job
+
+> <GetBatchJobAPIResponse> get_batch_job(tenant_id, id)
+
+
+
+Status, progress and, once done, the result of one batch job.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+id = 'id_example' # String | 
+
+begin
+  
+  result = api_instance.get_batch_job(tenant_id, id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_batch_job: #{e}"
+end
+```
+
+#### Using the get_batch_job_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetBatchJobAPIResponse>, Integer, Hash)> get_batch_job_with_http_info(tenant_id, id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_batch_job_with_http_info(tenant_id, id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetBatchJobAPIResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_batch_job_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**GetBatchJobAPIResponse**](GetBatchJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_batch_jobs
+
+> <GetBatchJobsAPIResponse> get_batch_jobs(tenant_id, opts)
+
+
+
+The tenant's batch jobs (imports, exports, page migrations...), newest first.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+opts = {
+  type: 'type_example', # String | Only jobs of this type, for example migrate-pages.
+  status: 'status_example', # String | Only jobs in this status: requested, running, success or failed.
+  skip: 56 # Integer | How many jobs to skip, for paging.
+}
+
+begin
+  
+  result = api_instance.get_batch_jobs(tenant_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_batch_jobs: #{e}"
+end
+```
+
+#### Using the get_batch_jobs_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetBatchJobsAPIResponse>, Integer, Hash)> get_batch_jobs_with_http_info(tenant_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_batch_jobs_with_http_info(tenant_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetBatchJobsAPIResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_batch_jobs_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **type** | **String** | Only jobs of this type, for example migrate-pages. | [optional] |
+| **status** | **String** | Only jobs in this status: requested, running, success or failed. | [optional] |
+| **skip** | **Integer** | How many jobs to skip, for paging. | [optional] |
+
+### Return type
+
+[**GetBatchJobsAPIResponse**](GetBatchJobsAPIResponse.md)
 
 ### Authorization
 
@@ -4124,6 +4739,77 @@ end
 - **Accept**: application/json
 
 
+## get_me
+
+> <GetMeResponse> get_me(tenant_id)
+
+
+
+Identifies the credential in use: the tenant it belongs to and, for OAuth tokens, the user who authorized it. Integrations use this to test a connection and label it.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+
+begin
+  
+  result = api_instance.get_me(tenant_id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_me: #{e}"
+end
+```
+
+#### Using the get_me_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetMeResponse>, Integer, Hash)> get_me_with_http_info(tenant_id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_me_with_http_info(tenant_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetMeResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_me_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+
+### Return type
+
+[**GetMeResponse**](GetMeResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_moderator
 
 > <GetModeratorResponse> get_moderator(tenant_id, id)
@@ -4503,6 +5189,160 @@ end
 - **Accept**: application/json
 
 
+## get_page_likes
+
+> <GetPageLikesAPIResponse> get_page_likes(tenant_id, url_id, opts)
+
+
+
+Like count for a page, optionally with the users who liked it.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+url_id = 'url_id_example' # String | 
+opts = {
+  include_user_info: FastCommentsClient::PageReactIncludeUserInfo::PUBLIC # PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them.
+}
+
+begin
+  
+  result = api_instance.get_page_likes(tenant_id, url_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_page_likes: #{e}"
+end
+```
+
+#### Using the get_page_likes_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPageLikesAPIResponse>, Integer, Hash)> get_page_likes_with_http_info(tenant_id, url_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_page_likes_with_http_info(tenant_id, url_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPageLikesAPIResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_page_likes_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **url_id** | **String** |  |  |
+| **include_user_info** | [**PageReactIncludeUserInfo**](.md) | \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] |
+
+### Return type
+
+[**GetPageLikesAPIResponse**](GetPageLikesAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_page_reacts
+
+> <GetPageReactsAPIResponse> get_page_reacts(tenant_id, url_id, opts)
+
+
+
+Custom react counts for a page, optionally with the users who reacted.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+url_id = 'url_id_example' # String | 
+opts = {
+  include_user_info: FastCommentsClient::PageReactIncludeUserInfo::PUBLIC # PageReactIncludeUserInfo | \"public\" omits users with private profiles, \"include-private\" includes them.
+}
+
+begin
+  
+  result = api_instance.get_page_reacts(tenant_id, url_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_page_reacts: #{e}"
+end
+```
+
+#### Using the get_page_reacts_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPageReactsAPIResponse>, Integer, Hash)> get_page_reacts_with_http_info(tenant_id, url_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_page_reacts_with_http_info(tenant_id, url_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPageReactsAPIResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_page_reacts_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **url_id** | **String** |  |  |
+| **include_user_info** | [**PageReactIncludeUserInfo**](.md) | \&quot;public\&quot; omits users with private profiles, \&quot;include-private\&quot; includes them. | [optional] |
+
+### Return type
+
+[**GetPageReactsAPIResponse**](GetPageReactsAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
 ## get_pages
 
 > <GetPagesAPIResponse> get_pages(tenant_id)
@@ -4729,6 +5569,229 @@ end
 ### Return type
 
 [**GetPendingWebhookEventsResponse**](GetPendingWebhookEventsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_poll
+
+> <GetPollResponse> get_poll(tenant_id, comment_id)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+
+begin
+  
+  result = api_instance.get_poll(tenant_id, comment_id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_poll: #{e}"
+end
+```
+
+#### Using the get_poll_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPollResponse>, Integer, Hash)> get_poll_with_http_info(tenant_id, comment_id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_poll_with_http_info(tenant_id, comment_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPollResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_poll_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+
+### Return type
+
+[**GetPollResponse**](GetPollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_poll_vote
+
+> <GetPollVoteResponse> get_poll_vote(tenant_id, id)
+
+
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+id = 'id_example' # String | 
+
+begin
+  
+  result = api_instance.get_poll_vote(tenant_id, id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_poll_vote: #{e}"
+end
+```
+
+#### Using the get_poll_vote_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPollVoteResponse>, Integer, Hash)> get_poll_vote_with_http_info(tenant_id, id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_poll_vote_with_http_info(tenant_id, id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPollVoteResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_poll_vote_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **id** | **String** |  |  |
+
+### Return type
+
+[**GetPollVoteResponse**](GetPollVoteResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_poll_votes
+
+> <GetPollVotesResponse> get_poll_votes(tenant_id, comment_id, opts)
+
+
+
+The individual votes behind one poll's tallies, oldest first.  A poll belongs to a comment, so votes are always read one poll at a time - commentId is required. That keeps every query on the indexes the collection already has.  Obeys the poll's privacy: an anonymous poll's votes cannot be read (poll-anonymous), here or by id.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+opts = {
+  voter_id: 'voter_id_example', # String | 
+  option_id: 'option_id_example', # String | 
+  skip: 56 # Integer | 
+}
+
+begin
+  
+  result = api_instance.get_poll_votes(tenant_id, comment_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_poll_votes: #{e}"
+end
+```
+
+#### Using the get_poll_votes_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetPollVotesResponse>, Integer, Hash)> get_poll_votes_with_http_info(tenant_id, comment_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_poll_votes_with_http_info(tenant_id, comment_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetPollVotesResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_poll_votes_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+| **voter_id** | **String** |  | [optional] |
+| **option_id** | **String** |  | [optional] |
+| **skip** | **Integer** |  | [optional] |
+
+### Return type
+
+[**GetPollVotesResponse**](GetPollVotesResponse.md)
 
 ### Authorization
 
@@ -6585,6 +7648,237 @@ end
 - **Accept**: application/json
 
 
+## get_webhook_sample_payloads
+
+> <GetWebhookSamplePayloadsResponse> get_webhook_sample_payloads(tenant_id, opts)
+
+
+
+Recent comments in exactly the shape webhook deliveries use, for building integrations (for example Zapier sample data). Every event delivers the same comment object, so `event` only has to be valid.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+opts = {
+  event: FastCommentsClient::WebhookEventName::COMMENT_CREATED, # WebhookEventName | 
+  limit: 1.2 # Float | 
+}
+
+begin
+  
+  result = api_instance.get_webhook_sample_payloads(tenant_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_webhook_sample_payloads: #{e}"
+end
+```
+
+#### Using the get_webhook_sample_payloads_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetWebhookSamplePayloadsResponse>, Integer, Hash)> get_webhook_sample_payloads_with_http_info(tenant_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_webhook_sample_payloads_with_http_info(tenant_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetWebhookSamplePayloadsResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_webhook_sample_payloads_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **event** | [**WebhookEventName**](.md) |  | [optional] |
+| **limit** | **Float** |  | [optional] |
+
+### Return type
+
+[**GetWebhookSamplePayloadsResponse**](GetWebhookSamplePayloadsResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## get_webhooks
+
+> <GetWebhooksResponse> get_webhooks(tenant_id, opts)
+
+
+
+Lists the webhooks configured for the tenant, both dashboard-managed rows and API subscriptions.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+opts = {
+  event: FastCommentsClient::WebhookEventName::COMMENT_CREATED, # WebhookEventName | 
+  domain: 'domain_example', # String | 
+  source: FastCommentsClient::WebhookSource::DASHBOARD, # WebhookSource | 
+  skip: 1.2 # Float | 
+}
+
+begin
+  
+  result = api_instance.get_webhooks(tenant_id, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_webhooks: #{e}"
+end
+```
+
+#### Using the get_webhooks_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<GetWebhooksResponse>, Integer, Hash)> get_webhooks_with_http_info(tenant_id, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.get_webhooks_with_http_info(tenant_id, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <GetWebhooksResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->get_webhooks_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **event** | [**WebhookEventName**](.md) |  | [optional] |
+| **domain** | **String** |  | [optional] |
+| **source** | [**WebhookSource**](.md) |  | [optional] |
+| **skip** | **Float** |  | [optional] |
+
+### Return type
+
+[**GetWebhooksResponse**](GetWebhooksResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## migrate_pages
+
+> <QueuePageMigrationJobAPIResponse> migrate_pages(tenant_id, migrate_api_pages_data)
+
+
+
+Queues a batch job that moves comments, pages and related records from one urlId or domain to another. \"urlId\" migrations only match the exact urlId. \"domain\" migrations find/replace the value inside every urlId and url. Poll GET /api/v1/batch-jobs/{batchJobId}: once it is done it carries per-migration results and an undoId.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+migrate_api_pages_data = FastCommentsClient::MigrateAPIPagesData.new({migrations: [FastCommentsClient::PageMigration.new({from: 'from_example', to: 'to_example', type: FastCommentsClient::PageMigrationType::URL_ID})]}) # MigrateAPIPagesData | 
+
+begin
+  
+  result = api_instance.migrate_pages(tenant_id, migrate_api_pages_data)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->migrate_pages: #{e}"
+end
+```
+
+#### Using the migrate_pages_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<QueuePageMigrationJobAPIResponse>, Integer, Hash)> migrate_pages_with_http_info(tenant_id, migrate_api_pages_data)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.migrate_pages_with_http_info(tenant_id, migrate_api_pages_data)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <QueuePageMigrationJobAPIResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->migrate_pages_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **migrate_api_pages_data** | [**MigrateAPIPagesData**](MigrateAPIPagesData.md) |  |  |
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## patch_domain_config
 
 > <PatchDomainConfigResponse> patch_domain_config(tenant_id, domain_to_update, patch_domain_config_params)
@@ -6804,6 +8098,81 @@ end
 - **Accept**: application/json
 
 
+## patch_poll
+
+> <SavePollResponse> patch_poll(tenant_id, comment_id, comment_poll_patch)
+
+
+
+Edit a poll in place, keeping its tallies: change the question, relabel an option, close or reopen it, or change who may see the voters. Options are addressed by id - to add, remove or reorder them, PUT the full list.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+comment_poll_patch = FastCommentsClient::CommentPollPatch.new # CommentPollPatch | 
+
+begin
+  
+  result = api_instance.patch_poll(tenant_id, comment_id, comment_poll_patch)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->patch_poll: #{e}"
+end
+```
+
+#### Using the patch_poll_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SavePollResponse>, Integer, Hash)> patch_poll_with_http_info(tenant_id, comment_id, comment_poll_patch)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.patch_poll_with_http_info(tenant_id, comment_id, comment_poll_patch)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SavePollResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->patch_poll_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+| **comment_poll_patch** | [**CommentPollPatch**](CommentPollPatch.md) |  |  |
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
 ## patch_sso_user
 
 > <PatchSSOUserAPIResponse> patch_sso_user(tenant_id, id, update_apisso_user_data, opts)
@@ -6943,6 +8312,85 @@ end
 ### Return type
 
 [**PutDomainConfigResponse**](PutDomainConfigResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+
+## put_poll
+
+> <SavePollResponse> put_poll(tenant_id, comment_id, comment_poll_put_input, opts)
+
+
+
+Attach a poll to a comment, or set the full state of the poll it already has.  Options are matched by id: an option sent with the id of an existing option keeps its votes (and takes the new label and position), an option sent without an id is added, and existing options left out of the list are removed along with the votes cast on them.  Keeping no existing option ids on a poll that has votes deletes all of them, so that needs replaceVotes=true.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+comment_id = 'comment_id_example' # String | 
+comment_poll_put_input = FastCommentsClient::CommentPollPutInput.new({question: 'question_example', options: [FastCommentsClient::CommentPollOptionInput.new({label: 'label_example'})]}) # CommentPollPutInput | 
+opts = {
+  replace_votes: true # Boolean | 
+}
+
+begin
+  
+  result = api_instance.put_poll(tenant_id, comment_id, comment_poll_put_input, opts)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->put_poll: #{e}"
+end
+```
+
+#### Using the put_poll_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<SavePollResponse>, Integer, Hash)> put_poll_with_http_info(tenant_id, comment_id, comment_poll_put_input, opts)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.put_poll_with_http_info(tenant_id, comment_id, comment_poll_put_input, opts)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <SavePollResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->put_poll_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **comment_id** | **String** |  |  |
+| **comment_poll_put_input** | [**CommentPollPutInput**](CommentPollPutInput.md) |  |  |
+| **replace_votes** | **Boolean** |  | [optional] |
+
+### Return type
+
+[**SavePollResponse**](SavePollResponse.md)
 
 ### Authorization
 
@@ -7711,6 +9159,79 @@ end
 ### Return type
 
 [**FlagCommentResponse**](FlagCommentResponse.md)
+
+### Authorization
+
+[api_key](../README.md#api_key)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+
+## undo_page_migrations
+
+> <QueuePageMigrationJobAPIResponse> undo_page_migrations(tenant_id, undo_id)
+
+
+
+Queues a batch job that reverses every migration from one migrate-pages job, newest first. Available for 90 days. Records changed since the migration are left alone, so a later edit is never overwritten. Poll GET /api/v1/batch-jobs/{batchJobId} for the restored/skipped counts.
+
+### Examples
+
+```ruby
+require 'time'
+require 'fastcomments-client'
+# setup authorization
+FastCommentsClient.configure do |config|
+  # Configure API key authorization: api_key
+  config.api_key['x-api-key'] = 'YOUR API KEY'
+  # Uncomment the following line to set a prefix for the API key, e.g. 'Bearer' (defaults to nil)
+  # config.api_key_prefix['x-api-key'] = 'Bearer'
+end
+
+api_instance = FastCommentsClient::DefaultApi.new
+tenant_id = 'tenant_id_example' # String | 
+undo_id = 'undo_id_example' # String | 
+
+begin
+  
+  result = api_instance.undo_page_migrations(tenant_id, undo_id)
+  p result
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->undo_page_migrations: #{e}"
+end
+```
+
+#### Using the undo_page_migrations_with_http_info variant
+
+This returns an Array which contains the response data, status code and headers.
+
+> <Array(<QueuePageMigrationJobAPIResponse>, Integer, Hash)> undo_page_migrations_with_http_info(tenant_id, undo_id)
+
+```ruby
+begin
+  
+  data, status_code, headers = api_instance.undo_page_migrations_with_http_info(tenant_id, undo_id)
+  p status_code # => 2xx
+  p headers # => { ... }
+  p data # => <QueuePageMigrationJobAPIResponse>
+rescue FastCommentsClient::ApiError => e
+  puts "Error when calling DefaultApi->undo_page_migrations_with_http_info: #{e}"
+end
+```
+
+### Parameters
+
+| Name | Type | Description | Notes |
+| ---- | ---- | ----------- | ----- |
+| **tenant_id** | **String** |  |  |
+| **undo_id** | **String** |  |  |
+
+### Return type
+
+[**QueuePageMigrationJobAPIResponse**](QueuePageMigrationJobAPIResponse.md)
 
 ### Authorization
 

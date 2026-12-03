@@ -9,7 +9,7 @@
 | **root_comment_count** | **Integer** |  |  |
 | **comment_count** | **Integer** |  |  |
 | **created_at** | **Time** |  |  |
-| **title** | **String** |  |  |
+| **title** | **String** |  | [optional] |
 | **url** | **String** |  | [optional] |
 | **url_id** | **String** |  |  |
 | **id** | **String** |  |  |

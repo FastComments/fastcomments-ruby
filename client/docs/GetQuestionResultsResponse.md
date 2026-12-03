@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **question_results** | [**Array&lt;QuestionResult&gt;**](QuestionResult.md) |  |  |
+| **question_results** | [**Array&lt;APIQuestionResult&gt;**](APIQuestionResult.md) |  |  |
 
 ## Example
 

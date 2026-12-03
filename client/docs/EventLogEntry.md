@@ -10,6 +10,7 @@
 | **url_id** | **String** |  |  |
 | **broadcast_id** | **String** |  |  |
 | **data** | **String** |  |  |
+| **domain** | **String** |  | [optional] |
 
 ## Example
 
@@ -22,7 +23,8 @@ instance = FastCommentsClient::EventLogEntry.new(
   tenant_id: null,
   url_id: null,
   broadcast_id: null,
-  data: null
+  data: null,
+  domain: null
 )
 ```
 

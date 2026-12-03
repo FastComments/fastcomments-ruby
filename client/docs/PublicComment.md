@@ -30,10 +30,12 @@
 | **is_spam** | **Boolean** |  | [optional] |
 | **anon_user_id** | **String** |  | [optional] |
 | **feedback_ids** | **Array&lt;String&gt;** |  | [optional] |
+| **poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] |
 | **requires_verification** | **Boolean** |  | [optional] |
 | **edit_key** | **String** |  | [optional] |
 | **approved** | **Boolean** |  | [optional] |
 | **is_unread** | **Boolean** |  | [optional] |
+| **my_poll_votes** | **Array&lt;String&gt;** | Ids of the options the current viewer voted for on this comment&#39;s poll. Only set when polls are enabled and they have voted. | [optional] |
 | **my_vote_id** | **String** |  | [optional] |
 | **is_voted_down** | **Boolean** |  | [optional] |
 | **is_voted_up** | **Boolean** |  | [optional] |
@@ -76,10 +78,12 @@ instance = FastCommentsClient::PublicComment.new(
   is_spam: null,
   anon_user_id: null,
   feedback_ids: null,
+  poll: null,
   requires_verification: null,
   edit_key: null,
   approved: null,
   is_unread: null,
+  my_poll_votes: null,
   my_vote_id: null,
   is_voted_down: null,
   is_voted_up: null,

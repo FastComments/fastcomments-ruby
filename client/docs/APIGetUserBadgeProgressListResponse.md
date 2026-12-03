@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **user_badge_progresses** | [**Array&lt;UserBadgeProgress&gt;**](UserBadgeProgress.md) |  |  |
+| **user_badge_progresses** | [**Array&lt;APIUserBadgeProgress&gt;**](APIUserBadgeProgress.md) |  |  |
 
 ## Example
 

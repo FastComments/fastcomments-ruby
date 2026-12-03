@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **tenant_user** | [**User**](User.md) |  |  |
+| **tenant_user** | [**APITenantUser**](APITenantUser.md) |  |  |
 
 ## Example
 

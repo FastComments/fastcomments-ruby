@@ -12,7 +12,6 @@
 | **payment_frequency** | **Float** |  | [optional] |
 | **billing_info_valid** | **Boolean** |  | [optional] |
 | **billing_handled_externally** | **Boolean** |  | [optional] |
-| **created_by** | **String** |  | [optional] |
 | **is_setup** | **Boolean** |  | [optional] |
 | **billing_info** | [**BillingInfo**](BillingInfo.md) |  | [optional] |
 | **stripe_customer_id** | **String** |  | [optional] |
@@ -42,7 +41,6 @@ instance = FastCommentsClient::CreateTenantBody.new(
   payment_frequency: null,
   billing_info_valid: null,
   billing_handled_externally: null,
-  created_by: null,
   is_setup: null,
   billing_info: null,
   stripe_customer_id: null,

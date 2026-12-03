@@ -6,16 +6,16 @@
 | ---- | ---- | ----------- | ----- |
 | **id** | **String** |  |  |
 | **username** | **String** |  |  |
-| **website_url** | **String** |  |  |
-| **email** | **String** |  |  |
-| **sign_up_date** | **Integer** |  |  |
-| **created_from_url_id** | **String** |  |  |
-| **login_count** | **Integer** |  |  |
-| **avatar_src** | **String** |  |  |
-| **opted_in_notifications** | **Boolean** |  |  |
-| **opted_in_subscription_notifications** | **Boolean** |  |  |
-| **display_label** | **String** |  |  |
-| **display_name** | **String** |  |  |
+| **website_url** | **String** |  | [optional] |
+| **email** | **String** |  | [optional] |
+| **sign_up_date** | **Integer** |  | [optional] |
+| **created_from_url_id** | **String** |  | [optional] |
+| **login_count** | **Integer** |  | [optional] |
+| **avatar_src** | **String** |  | [optional] |
+| **opted_in_notifications** | **Boolean** |  | [optional] |
+| **opted_in_subscription_notifications** | **Boolean** |  | [optional] |
+| **display_label** | **String** |  | [optional] |
+| **display_name** | **String** |  | [optional] |
 | **is_account_owner** | **Boolean** |  | [optional] |
 | **is_admin_admin** | **Boolean** |  | [optional] |
 | **is_comment_moderator_admin** | **Boolean** |  | [optional] |

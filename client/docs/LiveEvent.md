@@ -14,6 +14,8 @@
 | **vote** | [**PubSubVote**](PubSubVote.md) |  | [optional] |
 | **comment** | [**PubSubComment**](PubSubComment.md) |  | [optional] |
 | **feed_post** | [**FeedPost**](FeedPost.md) |  | [optional] |
+| **comment_id** | **String** |  | [optional] |
+| **poll** | [**CommentPollUpdate**](CommentPollUpdate.md) |  | [optional] |
 | **extra_info** | [**LiveEventExtraInfo**](LiveEventExtraInfo.md) |  | [optional] |
 | **config** | **Object** |  | [optional] |
 | **is_closed** | **Boolean** |  | [optional] |
@@ -38,6 +40,8 @@ instance = FastCommentsClient::LiveEvent.new(
   vote: null,
   comment: null,
   feed_post: null,
+  comment_id: null,
+  poll: null,
   extra_info: null,
   config: null,
   is_closed: null,

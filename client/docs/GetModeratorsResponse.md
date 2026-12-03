@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **moderators** | [**Array&lt;Moderator&gt;**](Moderator.md) |  |  |
+| **moderators** | [**Array&lt;APIModerator&gt;**](APIModerator.md) |  |  |
 
 ## Example
 

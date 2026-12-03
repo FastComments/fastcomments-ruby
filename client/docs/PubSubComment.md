@@ -33,6 +33,7 @@
 | **is_spam** | **Boolean** |  | [optional] |
 | **anon_user_id** | **String** |  | [optional] |
 | **feedback_ids** | **Array&lt;String&gt;** |  | [optional] |
+| **poll** | [**CommentPoll**](CommentPoll.md) |  | [optional] |
 | **flag_count** | **Integer** |  | [optional] |
 | **domain** | **String** |  | [optional] |
 | **url** | **String** |  |  |
@@ -83,6 +84,7 @@ instance = FastCommentsClient::PubSubComment.new(
   is_spam: null,
   anon_user_id: null,
   feedback_ids: null,
+  poll: null,
   flag_count: null,
   domain: null,
   url: null,

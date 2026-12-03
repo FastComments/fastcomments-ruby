@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **notifications** | [**Array&lt;UserNotification&gt;**](UserNotification.md) |  |  |
+| **notifications** | [**Array&lt;APIUserNotification&gt;**](APIUserNotification.md) |  |  |
 
 ## Example
 

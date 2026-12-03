@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **_id** | **String** |  |  |
+| **id** | **String** |  |  |
 | **user_id** | **String** |  | [optional] |
 | **username** | **String** |  | [optional] |
 | **resource_name** | **String** |  |  |
@@ -16,6 +16,10 @@
 | **description** | **String** |  | [optional] |
 | **server_start_date** | **Time** |  | [optional] |
 | **object_details** | **Hash&lt;String, Object&gt;** | Construct a type with a set of properties K of type T | [optional] |
+| **target_id** | **String** |  | [optional] |
+| **target_label** | **String** |  | [optional] |
+| **ua** | **String** |  | [optional] |
+| **s_id_hashed** | **String** |  | [optional] |
 
 ## Example
 
@@ -23,7 +27,7 @@
 require 'fastcomments-client'
 
 instance = FastCommentsClient::APIAuditLog.new(
-  _id: null,
+  id: null,
   user_id: null,
   username: null,
   resource_name: null,
@@ -34,7 +38,11 @@ instance = FastCommentsClient::APIAuditLog.new(
   _when: null,
   description: null,
   server_start_date: null,
-  object_details: null
+  object_details: null,
+  target_id: null,
+  target_label: null,
+  ua: null,
+  s_id_hashed: null
 )
 ```
 

@@ -4,7 +4,7 @@
 
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
-| **badges** | [**Array&lt;TenantBadge&gt;**](TenantBadge.md) |  |  |
+| **badges** | [**Array&lt;ModerationTenantBadge&gt;**](ModerationTenantBadge.md) |  |  |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
 
 ## Example

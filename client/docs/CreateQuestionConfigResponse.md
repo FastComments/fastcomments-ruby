@@ -5,7 +5,7 @@
 | Name | Type | Description | Notes |
 | ---- | ---- | ----------- | ----- |
 | **status** | [**APIStatus**](APIStatus.md) |  |  |
-| **question_config** | [**QuestionConfig**](QuestionConfig.md) |  |  |
+| **question_config** | [**APIQuestionConfig**](APIQuestionConfig.md) |  |  |
 
 ## Example
 

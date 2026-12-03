@@ -29,6 +29,7 @@
 | **send_profane_to_spam** | **Boolean** |  | [optional] |
 | **has_flex_pricing** | **Boolean** |  | [optional] |
 | **has_auditing** | **Boolean** |  | [optional] |
+| **has_debranding** | **Boolean** |  | [optional] |
 | **flex_last_billed_amount** | **Float** |  | [optional] |
 | **de_anon_ip_addr** | **Float** |  | [optional] |
 | **meta** | **Hash&lt;String, String&gt;** | Construct a type with a set of properties K of type T | [optional] |
@@ -64,6 +65,7 @@ instance = FastCommentsClient::APITenant.new(
   send_profane_to_spam: null,
   has_flex_pricing: null,
   has_auditing: null,
+  has_debranding: null,
   flex_last_billed_amount: null,
   de_anon_ip_addr: null,
   meta: null

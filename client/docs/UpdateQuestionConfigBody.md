@@ -7,16 +7,19 @@
 | **name** | **String** |  | [optional] |
 | **question** | **String** |  | [optional] |
 | **help_text** | **String** |  | [optional] |
-| **type** | **String** |  | [optional] |
+| **type** | **String** | One of nps, slider, star, thumbs, choice, multi, emoji, scale. | [optional] |
 | **num_stars** | **Float** |  | [optional] |
 | **min** | **Float** |  | [optional] |
 | **max** | **Float** |  | [optional] |
 | **default_value** | **Float** |  | [optional] |
 | **label_negative** | **String** |  | [optional] |
 | **label_positive** | **String** |  | [optional] |
-| **custom_options** | [**Array&lt;QuestionConfigCustomOptionsInner&gt;**](QuestionConfigCustomOptionsInner.md) |  | [optional] |
+| **custom_options** | [**Array&lt;CreateQuestionConfigBodyCustomOptionsInner&gt;**](CreateQuestionConfigBodyCustomOptionsInner.md) |  | [optional] |
 | **sub_question_ids** | **Array&lt;String&gt;** |  | [optional] |
 | **always_show_sub_questions** | **Boolean** |  | [optional] |
+| **sub_question_conditions** | [**Array&lt;SubQuestionCondition&gt;**](SubQuestionCondition.md) |  | [optional] |
+| **comment_box_condition** | [**QuestionCondition**](QuestionCondition.md) |  | [optional] |
+| **comment_box_prompt** | **String** |  | [optional] |
 | **reporting_order** | **Float** |  | [optional] |
 
 ## Example
@@ -38,6 +41,9 @@ instance = FastCommentsClient::UpdateQuestionConfigBody.new(
   custom_options: null,
   sub_question_ids: null,
   always_show_sub_questions: null,
+  sub_question_conditions: null,
+  comment_box_condition: null,
+  comment_box_prompt: null,
   reporting_order: null
 )
 ```
