@@ -13,8 +13,8 @@ module FastComments
 
       def to_json(*args)
         {
-          user_data_json_base64: @user_data_json_base64,
-          verification_hash: @verification_hash,
+          userDataJSONBase64: @user_data_json_base64,
+          verificationHash: @verification_hash,
           timestamp: @timestamp
         }.to_json(*args)
       end

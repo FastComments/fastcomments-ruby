@@ -68,7 +68,7 @@ RSpec.describe FastComments::SSO do
         json_str = user.to_json
         parsed = JSON.parse(json_str)
 
-        expect(parsed['user_id']).to eq(test_user_data[:user_id])
+        expect(parsed['id']).to eq(test_user_data[:user_id])
         expect(parsed['email']).to eq(test_user_data[:email])
         expect(parsed['username']).to eq(test_user_data[:username])
         expect(parsed['avatar']).to eq(test_user_data[:avatar])
@@ -90,7 +90,7 @@ RSpec.describe FastComments::SSO do
         decoded_bytes = Base64.strict_decode64(base64_str)
         parsed = JSON.parse(decoded_bytes)
 
-        expect(parsed['user_id']).to eq(test_user_data[:user_id])
+        expect(parsed['id']).to eq(test_user_data[:user_id])
         expect(parsed['email']).to eq(test_user_data[:email])
       end
     end
@@ -122,7 +122,7 @@ RSpec.describe FastComments::SSO do
         json_str = user.to_json
         parsed = JSON.parse(json_str)
 
-        expect(parsed['user_id']).to eq(test_user_data[:user_id])
+        expect(parsed['id']).to eq(test_user_data[:user_id])
         expect(parsed['email']).to eq(test_user_data[:email])
         expect(parsed['avatar']).to eq(test_user_data[:avatar])
       end
@@ -160,8 +160,8 @@ RSpec.describe FastComments::SSO do
         json_str = payload.to_json
         parsed = JSON.parse(json_str)
 
-        expect(parsed['user_data_json_base64']).to eq('user_data')
-        expect(parsed['verification_hash']).to eq('hash_value')
+        expect(parsed['userDataJSONBase64']).to eq('user_data')
+        expect(parsed['verificationHash']).to eq('hash_value')
         expect(parsed['timestamp']).to eq(timestamp)
       end
     end
@@ -218,14 +218,14 @@ RSpec.describe FastComments::SSO do
 
         parsed = JSON.parse(token)
 
-        expect(parsed['user_data_json_base64']).not_to be_nil
-        expect(parsed['verification_hash']).not_to be_nil
+        expect(parsed['userDataJSONBase64']).not_to be_nil
+        expect(parsed['verificationHash']).not_to be_nil
         expect(parsed['timestamp']).not_to be_nil
 
         # Verify the base64 data decodes to the original user data
-        decoded = Base64.strict_decode64(parsed['user_data_json_base64'])
+        decoded = Base64.strict_decode64(parsed['userDataJSONBase64'])
         user_data = JSON.parse(decoded)
-        expect(user_data['user_id']).to eq(test_user_data[:user_id])
+        expect(user_data['id']).to eq(test_user_data[:user_id])
       end
     end
 
@@ -256,11 +256,26 @@ RSpec.describe FastComments::SSO do
         sso = FastComments::SSO::FastCommentsSSO.new_simple(user)
         token = sso.create_token
 
-        parsed = JSON.parse(token)
+        expect(JSON.parse(token)).to eq(
+          'simpleSSOUser' => {
+            'id' => test_user_data[:user_id],
+            'email' => test_user_data[:email],
+            'avatar' => test_user_data[:avatar]
+          }
+        )
+      end
 
-        expect(parsed['user_id']).to eq(test_user_data[:user_id])
-        expect(parsed['email']).to eq(test_user_data[:email])
-        expect(parsed['avatar']).to eq(test_user_data[:avatar])
+      it 'sends the username when set' do
+        user = FastComments::SSO::SimpleSSOUserData.new(
+          user_id: test_user_data[:user_id],
+          email: test_user_data[:email],
+          avatar: test_user_data[:avatar],
+          username: test_user_data[:username]
+        )
+
+        token = FastComments::SSO::FastCommentsSSO.new_simple(user).create_token
+
+        expect(JSON.parse(token)['simpleSSOUser']['username']).to eq(test_user_data[:username])
       end
     end
 

@@ -15,7 +15,7 @@ module FastComments
 
       def to_json(*args)
         {
-          user_id: @user_id,
+          id: @user_id,
           email: @email,
           username: @username,
           avatar: @avatar

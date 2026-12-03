@@ -48,7 +48,7 @@ module FastComments
         if @secure_sso_payload
           @secure_sso_payload.to_json
         elsif @simple_sso_user_data
-          @simple_sso_user_data.to_json
+          { simpleSSOUser: @simple_sso_user_data }.to_json
         else
           raise StandardError, 'No user data provided'
         end

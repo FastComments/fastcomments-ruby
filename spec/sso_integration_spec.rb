@@ -51,7 +51,8 @@ RSpec.describe 'FastComments SSO Integration Tests' do
     FastComments::SSO::SimpleSSOUserData.new(
       user_id: "simple-user-#{timestamp}",
       email: "simple-#{timestamp}@example.com",
-      avatar: 'https://example.com/simple-avatar.jpg'
+      avatar: 'https://example.com/simple-avatar.jpg',
+      username: "simpleuser#{timestamp}"
     )
   end
 
