@@ -56,6 +56,12 @@ RSpec.describe 'FastComments SSO Integration Tests' do
     )
   end
 
+  # A token the server does not recognize yields an anonymous user with no username.
+  def expect_authenticated_as(response, user)
+    expect(response.user).not_to be_nil
+    expect(response.user.username).to eq(user.username)
+  end
+
   describe 'Secure SSO API Integration' do
     it 'gets comments with secure SSO' do
         sso = FastComments::SSO::FastCommentsSSO.new_secure(API_KEY, mock_secure_user)
@@ -67,7 +73,7 @@ RSpec.describe 'FastComments SSO Integration Tests' do
           sso: sso_token
         )
 
-        expect(response).not_to be_nil
+        expect_authenticated_as(response, mock_secure_user)
       end
 
     it 'creates comment with secure SSO' do
@@ -91,7 +97,7 @@ RSpec.describe 'FastComments SSO Integration Tests' do
           sso: sso_token
         )
 
-        expect(response).not_to be_nil
+        expect_authenticated_as(response, mock_secure_user)
       end
 
     it 'gets comments with DefaultApi' do
@@ -138,7 +144,7 @@ RSpec.describe 'FastComments SSO Integration Tests' do
           sso: sso_token
         )
 
-        expect(response).not_to be_nil
+        expect_authenticated_as(response, mock_simple_user)
       end
 
     it 'creates comment with simple SSO' do
@@ -162,11 +168,25 @@ RSpec.describe 'FastComments SSO Integration Tests' do
           sso: sso_token
         )
 
-        expect(response).not_to be_nil
+        expect_authenticated_as(response, mock_simple_user)
     end
   end
 
   describe 'Error Handling' do
+    it 'rejects a token signed with the wrong key' do
+        sso = FastComments::SSO::FastCommentsSSO.new_secure('not-the-api-key', mock_secure_user)
+
+        expect {
+          public_api.get_comments_public(
+            TENANT_ID,
+            'sdk-test-page-secure',
+            sso: sso.create_token
+          )
+        }.to raise_error(FastCommentsClient::ApiError) do |error|
+          expect(error.code).to eq(401)
+        end
+      end
+
     it 'handles invalid tenant ID' do
         sso = FastComments::SSO::FastCommentsSSO.new_secure(API_KEY, mock_secure_user)
         sso_token = sso.create_token
