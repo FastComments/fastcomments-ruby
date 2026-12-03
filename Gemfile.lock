@@ -1,7 +1,7 @@
 PATH
   remote: .
   specs:
-    fastcomments (2.0.0)
+    fastcomments (3.0.1)
       typhoeus (~> 1.0, >= 1.0.1)
 
 GEM

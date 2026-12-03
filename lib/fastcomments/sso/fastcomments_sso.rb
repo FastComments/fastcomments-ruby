@@ -18,7 +18,7 @@ module FastComments
       end
 
       def self.new_secure(api_key, secure_sso_user_data)
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
 
         user_data_str = secure_sso_user_data.as_json_base64
         hash = Helpers.create_verification_hash(api_key, timestamp, user_data_str)

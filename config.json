@@ -1,6 +1,6 @@
 {
   "gemName": "fastcomments-client",
   "moduleName": "FastCommentsClient",
-  "gemVersion": "3.0.0",
+  "gemVersion": "3.0.1",
   "useSingleRequestParameter": true
 }

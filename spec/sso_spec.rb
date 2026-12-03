@@ -18,7 +18,7 @@ RSpec.describe FastComments::SSO do
   describe 'Helpers' do
     describe '.create_verification_hash' do
       it 'produces valid HMAC-SHA256' do
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
         user_data = 'test_data_base64'
 
         result = FastComments::SSO::Helpers.create_verification_hash(api_key, timestamp, user_data)
@@ -28,7 +28,7 @@ RSpec.describe FastComments::SSO do
       end
 
       it 'handles empty API key' do
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
         user_data = 'test_data'
 
         result = FastComments::SSO::Helpers.create_verification_hash('', timestamp, user_data)
@@ -132,7 +132,7 @@ RSpec.describe FastComments::SSO do
   describe FastComments::SSO::SecureSSOPayload do
     describe '#initialize' do
       it 'creates payload instance' do
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
         user_data_str = 'test_data_base64'
         hash_value = 'test_hash'
 
@@ -150,7 +150,7 @@ RSpec.describe FastComments::SSO do
 
     describe '#to_json' do
       it 'serializes to JSON' do
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
         payload = FastComments::SSO::SecureSSOPayload.new(
           user_data_json_base64: 'user_data',
           verification_hash: 'hash_value',
@@ -182,6 +182,25 @@ RSpec.describe FastComments::SSO do
         expect(sso).not_to be_nil
         expect(sso.secure_sso_payload).not_to be_nil
         expect(sso.simple_sso_user_data).to be_nil
+      end
+
+      it 'signs the current time in milliseconds' do
+        user = FastComments::SSO::SecureSSOUserData.new(
+          user_id: test_user_data[:user_id],
+          email: test_user_data[:email],
+          username: test_user_data[:username],
+          avatar: test_user_data[:avatar]
+        )
+
+        before = (Time.now.to_f * 1000).to_i
+        payload = FastComments::SSO::FastCommentsSSO.new_secure(api_key, user).secure_sso_payload
+        after = (Time.now.to_f * 1000).to_i
+
+        expect(payload.timestamp).to be_an(Integer)
+        expect(payload.timestamp).to be_between(before, after)
+        expect(payload.verification_hash).to eq(
+          FastComments::SSO::Helpers.create_verification_hash(api_key, payload.timestamp, payload.user_data_json_base64)
+        )
       end
     end
 
@@ -254,7 +273,7 @@ RSpec.describe FastComments::SSO do
           avatar: test_user_data[:avatar]
         )
 
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
         user_data_str = user.as_json_base64
         hash_value = FastComments::SSO::Helpers.create_verification_hash(api_key, timestamp, user_data_str)
         payload = FastComments::SSO::SecureSSOPayload.new(
@@ -327,7 +346,7 @@ RSpec.describe FastComments::SSO do
           username: test_user_data[:username],
           avatar: test_user_data[:avatar]
         )
-        timestamp = Time.now.to_i
+        timestamp = (Time.now.to_f * 1000).to_i
         user_data_str = secure_user.as_json_base64
         hash_value = FastComments::SSO::Helpers.create_verification_hash(api_key, timestamp, user_data_str)
         payload = FastComments::SSO::SecureSSOPayload.new(
